@@ -2,7 +2,7 @@ export type ThemeChoice = 'dark' | 'light' | 'system';
 
 const KEY = 'ygg-nhl:theme';
 
-/** Light (fresh ice) unless the viewer picked otherwise. */
+/** Light (white and navy) unless the viewer picked otherwise. */
 export const storedTheme = (): ThemeChoice => {
   const v = localStorage.getItem(KEY);
   return v === 'dark' || v === 'system' ? v : 'light';
@@ -19,7 +19,7 @@ export function applyTheme(choice: ThemeChoice) {
   const root = document.documentElement;
   root.classList.remove('ygg-theme-light', 'ygg-theme-dark');
   root.classList.add(dark ? 'ygg-theme-dark' : 'ygg-theme-light');
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#08111c' : '#f4f8fb');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0e2347' : '#ffffff');
   window.dispatchEvent(new Event('ygg-nhl:theme'));
 }
 

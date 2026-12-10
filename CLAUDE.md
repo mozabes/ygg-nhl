@@ -46,8 +46,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <season s
   embedding. Quota handling as in ygg-nba (`quota.ts`, 2,000 of 10,000 units/day).
 - **Offseason:** the full sync also saves ESPN's undated scoreboard (the next slate), so an empty
   Tonight can point at the next game day.
-- **Look:** fresh ice. `styles/theme.css` (tokens: blue-white sheet, navy ink, goal-light red, blue-line
-  blue, Saira Condensed / Saira / Roboto Mono, board-rounded controls), light by default.
+- **Look:** navy and white. `styles/theme.css` (tokens: white sheet, navy ink and accent, steel-blue thin rules; dark flips to a navy sheet with white ink;
+  Saira Condensed / Saira / Roboto Mono, board-rounded controls), light by default.
   `styles/app.css` is ygg-nba's layout plus an NHL block at the end.
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's NHL logo CDN.
 

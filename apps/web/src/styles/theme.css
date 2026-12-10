@@ -1,6 +1,6 @@
-/* ygg-nhl's ygg-ui theme: fresh ice. Blue-white sheet, navy ink, goal-light red for the accent and
-   blue-line blue for the thin rules; Saira Condensed headlines, Saira text, Roboto Mono numbers.
-   Corners rounded like the boards. Light is the default; dark is the rink with the lights down.
+/* ygg-nhl's ygg-ui theme: navy and white. A white sheet with navy ink and a navy accent, steel blue
+   for the thin rules; Saira Condensed headlines, Saira text, Roboto Mono numbers. Corners rounded
+   like the boards. Light is the default; dark flips it: a navy sheet with white ink and accents.
    This file only overrides --ygg-* tokens; every colour on the site comes from here.
    Loaded after @mozabes/ygg-ui/styles. */
 
@@ -40,108 +40,108 @@
   --ygg-row-padding: 1.125rem 0.75rem;
 }
 
-/* Fresh ice: the default, also when no theme class is set. */
+/* White and navy: the default, also when no theme class is set. */
 :root,
 :root.ygg-theme-light {
   color-scheme: light;
-  --ygg-body-background-color: #f4f8fb;
-  --ygg-body-color: #0a1726;
-  --ygg-text-strong: #0a1726;
-  --ygg-text-muted: #4a5a6c;
-  --ygg-text-faint: #66768a;
-  --ygg-text-accent: #c8161d;
-  --ygg-surface-base-color: #f4f8fb;
-  --ygg-surface-raised-color: #e8eff5;
-  --ygg-surface-raised-color-hover: #dde7f0;
-  --ygg-surface-border-soft-color: #d6e1ea;
-  --ygg-panel-background-color: #f4f8fb;
-  --ygg-panel-border-color: #b9c8d6;
-  --ygg-card-border-color: #b9c8d6;
-  --ygg-input-border-color: #b9c8d6;
-  --ygg-color-blue-500: #1f5fbf;
-  --ygg-color-primary-50: color-mix(in oklch, #c8161d 8%, white);
-  --ygg-color-primary-100: color-mix(in oklch, #c8161d 16%, white);
-  --ygg-color-primary-200: color-mix(in oklch, #c8161d 32%, white);
-  --ygg-color-primary-300: color-mix(in oklch, #c8161d 52%, white);
-  --ygg-color-primary-400: color-mix(in oklch, #c8161d 76%, white);
-  --ygg-color-primary-500: #c8161d;
-  --ygg-color-primary-600: color-mix(in oklch, #c8161d 84%, black);
-  --ygg-color-primary-700: color-mix(in oklch, #c8161d 66%, black);
-  --ygg-color-primary-800: color-mix(in oklch, #c8161d 50%, black);
-  --ygg-color-primary-900: color-mix(in oklch, #c8161d 34%, black);
-  --ygg-color-primary-950: color-mix(in oklch, #c8161d 22%, black);
-  --ygg-fill-primary: #c8161d;
-  --ygg-fill-primary-hover: color-mix(in oklch, #c8161d 88%, black);
-  --ygg-fill-primary-active: color-mix(in oklch, #c8161d 76%, black);
+  --ygg-body-background-color: #ffffff;
+  --ygg-body-color: #0b1f3a;
+  --ygg-text-strong: #0b1f3a;
+  --ygg-text-muted: #4b5b71;
+  --ygg-text-faint: #66758a;
+  --ygg-text-accent: #13336b;
+  --ygg-surface-base-color: #ffffff;
+  --ygg-surface-raised-color: #eef2f8;
+  --ygg-surface-raised-color-hover: #e2e9f3;
+  --ygg-surface-border-soft-color: #dde4ee;
+  --ygg-panel-background-color: #ffffff;
+  --ygg-panel-border-color: #b8c4d6;
+  --ygg-card-border-color: #b8c4d6;
+  --ygg-input-border-color: #b8c4d6;
+  --ygg-color-blue-500: #5f7aa6;
+  --ygg-color-primary-50: color-mix(in oklch, #13336b 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #13336b 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #13336b 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #13336b 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #13336b 76%, white);
+  --ygg-color-primary-500: #13336b;
+  --ygg-color-primary-600: color-mix(in oklch, #13336b 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #13336b 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #13336b 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #13336b 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #13336b 22%, black);
+  --ygg-fill-primary: #13336b;
+  --ygg-fill-primary-hover: color-mix(in oklch, #13336b 84%, black);
+  --ygg-fill-primary-active: color-mix(in oklch, #13336b 70%, black);
   --ygg-fill-primary-label: #ffffff;
 }
 
-/* Lights down: chosen, or the device prefers dark while the theme is "match device". */
+/* Navy and white: chosen, or the device prefers dark while the theme is "match device". */
 :root.ygg-theme-dark {
   color-scheme: dark;
-  --ygg-body-background-color: #08111c;
-  --ygg-body-color: #e9f1f8;
-  --ygg-text-strong: #e9f1f8;
-  --ygg-text-muted: #9fb0c2;
-  --ygg-text-faint: #8193a7;
-  --ygg-text-accent: #ff4d4f;
-  --ygg-surface-base-color: #08111c;
-  --ygg-surface-raised-color: #101c2b;
-  --ygg-surface-raised-color-hover: #172638;
-  --ygg-surface-border-soft-color: #1a2a3d;
-  --ygg-panel-background-color: #08111c;
-  --ygg-panel-border-color: #2a3d54;
-  --ygg-card-border-color: #2a3d54;
-  --ygg-input-border-color: #2a3d54;
-  --ygg-color-blue-500: #4f8fe8;
-  --ygg-color-primary-50: color-mix(in oklch, #ff4d4f 8%, white);
-  --ygg-color-primary-100: color-mix(in oklch, #ff4d4f 16%, white);
-  --ygg-color-primary-200: color-mix(in oklch, #ff4d4f 32%, white);
-  --ygg-color-primary-300: color-mix(in oklch, #ff4d4f 52%, white);
-  --ygg-color-primary-400: color-mix(in oklch, #ff4d4f 76%, white);
-  --ygg-color-primary-500: #ff4d4f;
-  --ygg-color-primary-600: color-mix(in oklch, #ff4d4f 84%, black);
-  --ygg-color-primary-700: color-mix(in oklch, #ff4d4f 66%, black);
-  --ygg-color-primary-800: color-mix(in oklch, #ff4d4f 50%, black);
-  --ygg-color-primary-900: color-mix(in oklch, #ff4d4f 34%, black);
-  --ygg-color-primary-950: color-mix(in oklch, #ff4d4f 22%, black);
-  --ygg-fill-primary: #ff4d4f;
-  --ygg-fill-primary-hover: color-mix(in oklch, #ff4d4f 88%, black);
-  --ygg-fill-primary-active: color-mix(in oklch, #ff4d4f 76%, black);
-  --ygg-fill-primary-label: #08111c;
+  --ygg-body-background-color: #0e2347;
+  --ygg-body-color: #ffffff;
+  --ygg-text-strong: #ffffff;
+  --ygg-text-muted: #b9c6dc;
+  --ygg-text-faint: #9aabc6;
+  --ygg-text-accent: #ffffff;
+  --ygg-surface-base-color: #0e2347;
+  --ygg-surface-raised-color: #163058;
+  --ygg-surface-raised-color-hover: #1d3a66;
+  --ygg-surface-border-soft-color: #22406d;
+  --ygg-panel-background-color: #0e2347;
+  --ygg-panel-border-color: #3a5888;
+  --ygg-card-border-color: #3a5888;
+  --ygg-input-border-color: #3a5888;
+  --ygg-color-blue-500: #7f9bc8;
+  --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #ffffff 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #ffffff 76%, white);
+  --ygg-color-primary-500: #ffffff;
+  --ygg-color-primary-600: color-mix(in oklch, #ffffff 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #ffffff 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #ffffff 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #ffffff 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #ffffff 22%, black);
+  --ygg-fill-primary: #ffffff;
+  --ygg-fill-primary-hover: color-mix(in oklch, #ffffff 86%, #0e2347);
+  --ygg-fill-primary-active: color-mix(in oklch, #ffffff 72%, #0e2347);
+  --ygg-fill-primary-label: #0e2347;
 }
 @media (prefers-color-scheme: dark) {
   :root:where(:not([class*='ygg-theme-'])) {
   color-scheme: dark;
-  --ygg-body-background-color: #08111c;
-  --ygg-body-color: #e9f1f8;
-  --ygg-text-strong: #e9f1f8;
-  --ygg-text-muted: #9fb0c2;
-  --ygg-text-faint: #8193a7;
-  --ygg-text-accent: #ff4d4f;
-  --ygg-surface-base-color: #08111c;
-  --ygg-surface-raised-color: #101c2b;
-  --ygg-surface-raised-color-hover: #172638;
-  --ygg-surface-border-soft-color: #1a2a3d;
-  --ygg-panel-background-color: #08111c;
-  --ygg-panel-border-color: #2a3d54;
-  --ygg-card-border-color: #2a3d54;
-  --ygg-input-border-color: #2a3d54;
-  --ygg-color-blue-500: #4f8fe8;
-  --ygg-color-primary-50: color-mix(in oklch, #ff4d4f 8%, white);
-  --ygg-color-primary-100: color-mix(in oklch, #ff4d4f 16%, white);
-  --ygg-color-primary-200: color-mix(in oklch, #ff4d4f 32%, white);
-  --ygg-color-primary-300: color-mix(in oklch, #ff4d4f 52%, white);
-  --ygg-color-primary-400: color-mix(in oklch, #ff4d4f 76%, white);
-  --ygg-color-primary-500: #ff4d4f;
-  --ygg-color-primary-600: color-mix(in oklch, #ff4d4f 84%, black);
-  --ygg-color-primary-700: color-mix(in oklch, #ff4d4f 66%, black);
-  --ygg-color-primary-800: color-mix(in oklch, #ff4d4f 50%, black);
-  --ygg-color-primary-900: color-mix(in oklch, #ff4d4f 34%, black);
-  --ygg-color-primary-950: color-mix(in oklch, #ff4d4f 22%, black);
-  --ygg-fill-primary: #ff4d4f;
-  --ygg-fill-primary-hover: color-mix(in oklch, #ff4d4f 88%, black);
-  --ygg-fill-primary-active: color-mix(in oklch, #ff4d4f 76%, black);
-  --ygg-fill-primary-label: #08111c;
-}
+  --ygg-body-background-color: #0e2347;
+  --ygg-body-color: #ffffff;
+  --ygg-text-strong: #ffffff;
+  --ygg-text-muted: #b9c6dc;
+  --ygg-text-faint: #9aabc6;
+  --ygg-text-accent: #ffffff;
+  --ygg-surface-base-color: #0e2347;
+  --ygg-surface-raised-color: #163058;
+  --ygg-surface-raised-color-hover: #1d3a66;
+  --ygg-surface-border-soft-color: #22406d;
+  --ygg-panel-background-color: #0e2347;
+  --ygg-panel-border-color: #3a5888;
+  --ygg-card-border-color: #3a5888;
+  --ygg-input-border-color: #3a5888;
+  --ygg-color-blue-500: #7f9bc8;
+  --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #ffffff 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #ffffff 76%, white);
+  --ygg-color-primary-500: #ffffff;
+  --ygg-color-primary-600: color-mix(in oklch, #ffffff 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #ffffff 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #ffffff 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #ffffff 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #ffffff 22%, black);
+  --ygg-fill-primary: #ffffff;
+  --ygg-fill-primary-hover: color-mix(in oklch, #ffffff 86%, #0e2347);
+  --ygg-fill-primary-active: color-mix(in oklch, #ffffff 72%, #0e2347);
+  --ygg-fill-primary-label: #0e2347;
+  }
 }
