@@ -62,10 +62,15 @@ function PlayerTable({ group }: { group: PlayerGroup }) {
 function TeamPlayers({ box }: { box: TeamBox }) {
   return (
     <Stack gap="large">
-      <Stack direction="row" align="center" gap="small">
-        <Logo abbr={box.team} size={40} />
-        <Heading level={3} size="2xLarge">{teamName(box.team)}</Heading>
-      </Stack>
+      {/* Logo and name together are one link to the team. */}
+      <Heading level={3} size="2xLarge">
+        <Link href={`/teams/${box.team}`} className="plain">
+          <Stack direction="row" align="center" gap="small" as="span">
+            <Logo abbr={box.team} size={40} />
+            {teamName(box.team)}
+          </Stack>
+        </Link>
+      </Heading>
       {box.groups.map((g) => (
         <PlayerTable key={g.name} group={g} />
       ))}
@@ -172,7 +177,7 @@ export function Game() {
             <tbody>
               {([['away', g.away, g.awayLines, g.awayScore], ['home', g.home, g.homeLines, g.homeScore]] as const).map(([k, abbr, lines, total]) => (
                 <tr key={k}>
-                  <td><Text as="span" size="inherit" weight="semibold">{abbr}</Text></td>
+                  <td><Link href={`/teams/${abbr}`} className="plain"><Text as="span" size="inherit" weight="semibold" tone="inherit">{abbr}</Text></Link></td>
                   {Array.from({ length: periods }, (_, i) => <td key={i} data-align="end">{lines[i] ?? '–'}</td>)}
                   <td data-align="end"><Text as="span" size="inherit" weight="semibold" tone="strong">{total ?? ''}</Text></td>
                 </tr>
@@ -197,17 +202,21 @@ export function Game() {
             <thead>
               <tr>
                 <th>
-                  <Stack direction="row" align="center" gap="small">
-                    {g.away}
-                    <Logo abbr={g.away} size={28} />
-                  </Stack>
+                  <Link href={`/teams/${g.away}`} className="plain">
+                    <Stack direction="row" align="center" gap="small" as="span">
+                      {g.away}
+                      <Logo abbr={g.away} size={28} />
+                    </Stack>
+                  </Link>
                 </th>
                 <th />
                 <th>
-                  <Stack direction="row" align="center" justify="end" gap="small">
-                    <Logo abbr={g.home} size={28} />
-                    {g.home}
-                  </Stack>
+                  <Link href={`/teams/${g.home}`} className="plain">
+                    <Stack direction="row" align="center" justify="end" gap="small" as="span">
+                      <Logo abbr={g.home} size={28} />
+                      {g.home}
+                    </Stack>
+                  </Link>
                 </th>
               </tr>
             </thead>
