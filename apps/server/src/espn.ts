@@ -31,6 +31,8 @@ function broadcasts(comp: Json): Broadcast[] {
         const scope = String(g.market?.type ?? '').toLowerCase() as BroadcastScope;
         const name = String(g.media?.shortName ?? '').trim();
         if (!name || !['national', 'home', 'away'].includes(scope)) return null;
+        // Radio ("ERADM" is ESPN Radio) isn't a way to watch.
+        if (String(g.type?.shortName).toLowerCase() === 'radio') return null;
         return { scope, name, kind: String(g.type?.shortName).toLowerCase() === 'streaming' ? 'streaming' : 'tv' };
       })
       .filter((b): b is Broadcast => b !== null);
