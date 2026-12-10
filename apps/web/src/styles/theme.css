@@ -1,0 +1,147 @@
+/* ygg-nhl's ygg-ui theme: fresh ice. Blue-white sheet, navy ink, goal-light red for the accent and
+   blue-line blue for the thin rules; Saira Condensed headlines, Saira text, Roboto Mono numbers.
+   Corners rounded like the boards. Light is the default; dark is the rink with the lights down.
+   This file only overrides --ygg-* tokens; every colour on the site comes from here.
+   Loaded after @mozabes/ygg-ui/styles. */
+
+:root {
+  --ygg-link-color: currentColor;
+  --ygg-link-hover-color: var(--ygg-text-accent);
+  --ygg-navbar-background: none;
+  --ygg-navbar-padding: 32px 0 14px;
+  --ygg-navbar-gap: 8px 32px;
+  --ygg-navbar-stack-space: 16px;
+  --ygg-navbar-divider: 4px solid var(--ygg-text-accent);
+  --ygg-navbar-border: 2px solid var(--ygg-color-blue-500);
+  --ygg-navbar-link-color: var(--ygg-text-strong);
+  --ygg-navbar-link-hover-color: var(--ygg-text-strong);
+  --ygg-navbar-active-color: var(--ygg-text-accent);
+  --ygg-navbar-active-decoration: none;
+  --ygg-site-footer-border: 4px solid var(--ygg-text-accent);
+  --ygg-site-footer-padding-block: 20px 0;
+  --ygg-site-footer-fine-color: var(--ygg-text-strong);
+  --ygg-site-footer-fine-size: 13px;
+  --ygg-font-sans: 'Saira', system-ui, sans-serif;
+  --ygg-font-mono: 'Roboto Mono', ui-monospace, monospace;
+  --ygg-font-display: 'Saira Condensed', 'Arial Narrow', sans-serif;
+
+  /* rounded like the boards */
+  --ygg-border-radius-small: 4px;
+  --ygg-border-radius-medium: 8px;
+  --ygg-border-radius-large: 12px;
+  --ygg-input-border-radius-small: 4px;
+  --ygg-input-border-radius-medium: 8px;
+  --ygg-input-border-radius-large: 8px;
+  --ygg-button-border-radius: 8px;
+  --ygg-card-border-radius: 0;
+  --ygg-card-shadow: none;
+  --ygg-button-font-weight: var(--ygg-font-weight-semibold);
+  --ygg-container-max: 77.5rem;
+  --ygg-row-padding: 1.125rem 0.75rem;
+}
+
+/* Fresh ice: the default, also when no theme class is set. */
+:root,
+:root.ygg-theme-light {
+  color-scheme: light;
+  --ygg-body-background-color: #f4f8fb;
+  --ygg-body-color: #0a1726;
+  --ygg-text-strong: #0a1726;
+  --ygg-text-muted: #4a5a6c;
+  --ygg-text-faint: #66768a;
+  --ygg-text-accent: #c8161d;
+  --ygg-surface-base-color: #f4f8fb;
+  --ygg-surface-raised-color: #e8eff5;
+  --ygg-surface-raised-color-hover: #dde7f0;
+  --ygg-surface-border-soft-color: #d6e1ea;
+  --ygg-panel-background-color: #f4f8fb;
+  --ygg-panel-border-color: #b9c8d6;
+  --ygg-card-border-color: #b9c8d6;
+  --ygg-input-border-color: #b9c8d6;
+  --ygg-color-blue-500: #1f5fbf;
+  --ygg-color-primary-50: color-mix(in oklch, #c8161d 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #c8161d 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #c8161d 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #c8161d 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #c8161d 76%, white);
+  --ygg-color-primary-500: #c8161d;
+  --ygg-color-primary-600: color-mix(in oklch, #c8161d 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #c8161d 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #c8161d 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #c8161d 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #c8161d 22%, black);
+  --ygg-fill-primary: #c8161d;
+  --ygg-fill-primary-hover: color-mix(in oklch, #c8161d 88%, black);
+  --ygg-fill-primary-active: color-mix(in oklch, #c8161d 76%, black);
+  --ygg-fill-primary-label: #ffffff;
+}
+
+/* Lights down: chosen, or the device prefers dark while the theme is "match device". */
+:root.ygg-theme-dark {
+  color-scheme: dark;
+  --ygg-body-background-color: #08111c;
+  --ygg-body-color: #e9f1f8;
+  --ygg-text-strong: #e9f1f8;
+  --ygg-text-muted: #9fb0c2;
+  --ygg-text-faint: #8193a7;
+  --ygg-text-accent: #ff4d4f;
+  --ygg-surface-base-color: #08111c;
+  --ygg-surface-raised-color: #101c2b;
+  --ygg-surface-raised-color-hover: #172638;
+  --ygg-surface-border-soft-color: #1a2a3d;
+  --ygg-panel-background-color: #08111c;
+  --ygg-panel-border-color: #2a3d54;
+  --ygg-card-border-color: #2a3d54;
+  --ygg-input-border-color: #2a3d54;
+  --ygg-color-blue-500: #4f8fe8;
+  --ygg-color-primary-50: color-mix(in oklch, #ff4d4f 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #ff4d4f 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #ff4d4f 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #ff4d4f 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #ff4d4f 76%, white);
+  --ygg-color-primary-500: #ff4d4f;
+  --ygg-color-primary-600: color-mix(in oklch, #ff4d4f 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #ff4d4f 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #ff4d4f 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #ff4d4f 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #ff4d4f 22%, black);
+  --ygg-fill-primary: #ff4d4f;
+  --ygg-fill-primary-hover: color-mix(in oklch, #ff4d4f 88%, black);
+  --ygg-fill-primary-active: color-mix(in oklch, #ff4d4f 76%, black);
+  --ygg-fill-primary-label: #08111c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([class*='ygg-theme-'])) {
+  color-scheme: dark;
+  --ygg-body-background-color: #08111c;
+  --ygg-body-color: #e9f1f8;
+  --ygg-text-strong: #e9f1f8;
+  --ygg-text-muted: #9fb0c2;
+  --ygg-text-faint: #8193a7;
+  --ygg-text-accent: #ff4d4f;
+  --ygg-surface-base-color: #08111c;
+  --ygg-surface-raised-color: #101c2b;
+  --ygg-surface-raised-color-hover: #172638;
+  --ygg-surface-border-soft-color: #1a2a3d;
+  --ygg-panel-background-color: #08111c;
+  --ygg-panel-border-color: #2a3d54;
+  --ygg-card-border-color: #2a3d54;
+  --ygg-input-border-color: #2a3d54;
+  --ygg-color-blue-500: #4f8fe8;
+  --ygg-color-primary-50: color-mix(in oklch, #ff4d4f 8%, white);
+  --ygg-color-primary-100: color-mix(in oklch, #ff4d4f 16%, white);
+  --ygg-color-primary-200: color-mix(in oklch, #ff4d4f 32%, white);
+  --ygg-color-primary-300: color-mix(in oklch, #ff4d4f 52%, white);
+  --ygg-color-primary-400: color-mix(in oklch, #ff4d4f 76%, white);
+  --ygg-color-primary-500: #ff4d4f;
+  --ygg-color-primary-600: color-mix(in oklch, #ff4d4f 84%, black);
+  --ygg-color-primary-700: color-mix(in oklch, #ff4d4f 66%, black);
+  --ygg-color-primary-800: color-mix(in oklch, #ff4d4f 50%, black);
+  --ygg-color-primary-900: color-mix(in oklch, #ff4d4f 34%, black);
+  --ygg-color-primary-950: color-mix(in oklch, #ff4d4f 22%, black);
+  --ygg-fill-primary: #ff4d4f;
+  --ygg-fill-primary-hover: color-mix(in oklch, #ff4d4f 88%, black);
+  --ygg-fill-primary-active: color-mix(in oklch, #ff4d4f 76%, black);
+  --ygg-fill-primary-label: #08111c;
+}
+}
