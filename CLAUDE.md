@@ -48,7 +48,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <season s
   Tonight can point at the next game day.
 - **Look:** navy and white. `styles/theme.css` (tokens: white sheet, navy ink and accent, steel-blue thin rules; dark flips to a navy sheet with white ink;
   Saira Condensed / Saira / Roboto Mono, board-rounded controls), light by default.
-  `styles/app.css` is ygg-nba's layout plus an NHL block at the end.
+  Layout is ygg-ui (Stack, Grid, Row `detail`, Section `divider="heavy"`, SimpleTable row markers);
+  `styles/app.css` holds only the hockey-specific bits (scoreboard, team-stat comparison, feature cards).
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's NHL logo CDN.
 
 ## Rules (carried over from ygg-nba)

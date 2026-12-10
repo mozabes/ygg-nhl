@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Button, Heading, Link, SimpleTable, Text } from '@mozabes/ygg-ui';
-import { useNavigate } from 'react-router';
+import { EmptyState, Grid, Heading, Link, PageHeader, SimpleTable, Stack, Text, Toggle } from '@mozabes/ygg-ui';
 import { DIVISIONS, team, type Conference, type Standing } from '@ygg-nhl/shared';
+import { MineDot } from '../components/Games';
 import { Logo } from '../components/Logo';
 import { useStandings } from '../lib/api';
 import { formatLongDay } from '../lib/format';
@@ -13,70 +13,43 @@ const diff = (s: Standing) => (s.gf - s.ga > 0 ? `+${s.gf - s.ga}` : String(s.gf
 
 /** One table: a division, or a wild-card group. `cut` puts a heavy rule after that many rows. */
 function Table({ title, rows, mine, cut, label }: { title: string; rows: Standing[]; mine: string[]; cut?: number; label: string }) {
-  const navigate = useNavigate();
   return (
-    <section aria-label={label} className="std-block">
-      <Heading level={3} className="disp conf-title">{title}</Heading>
-      <div className="scroll">
-        <SimpleTable bordered={false} header="rule" verticalAlign="middle" mono className="table">
-          <thead>
-            <tr>
-              <th className="seed" aria-label="Rank" />
-              <th className="team">Team</th>
-              <th>GP</th>
-              <th>W</th>
-              <th>L</th>
-              <th>OT</th>
-              <th>PTS</th>
-              <th>P%</th>
-              <th>RW</th>
-              <th>GF</th>
-              <th>GA</th>
-              <th>Diff</th>
-              <th>Home</th>
-              <th>Road</th>
-              <th>L10</th>
-              <th>Strk</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((s, i) => {
-              const cls = [mine.includes(s.team) && 'mine', cut !== undefined && i === cut - 1 && 'cut-playoff'].filter(Boolean).join(' ');
-              const t = team(s.team);
-              return (
-                // The whole row opens the team; the name stays a real link for keyboards and screen readers.
-                <tr key={s.team} className={`clickable ${cls}`} onClick={() => navigate(`/teams/${s.team}`)}>
-                  <td className="seed">{i + 1}</td>
-                  <td className="team">
-                    <span className="with-dot">
-                      <Link href={`/teams/${s.team}`}>
-                        <Logo abbr={s.team} size={28} />
-                        {t ? t.name : s.team}
-                      </Link>
-                      {mine.includes(s.team) && <span className="mine-dot" role="img" aria-label="following" />}
-                    </span>
-                  </td>
-                  <td>{s.gp}</td>
-                  <td>{s.wins}</td>
-                  <td>{s.losses}</td>
-                  <td>{s.otl}</td>
-                  <td className="strong">{s.points}</td>
-                  <td>{pct(s)}</td>
-                  <td>{s.rw}</td>
-                  <td>{s.gf}</td>
-                  <td>{s.ga}</td>
-                  <td>{diff(s)}</td>
-                  <td>{s.home}</td>
-                  <td>{s.road}</td>
-                  <td>{s.lastTen}</td>
-                  <td>{s.streak}</td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </SimpleTable>
-      </div>
-    </section>
+    <Stack as="section" aria-label={label} gap="small">
+      <Heading level={3} size="xLarge" tone="muted">{title}</Heading>
+      <SimpleTable bordered={false} header="rule" verticalAlign="middle" mono stickyColumn>
+        <thead>
+          <tr>
+            <th aria-label="Team" />
+            {['GP', 'W', 'L', 'OT', 'PTS', 'P%', 'RW', 'GF', 'GA', 'Diff', 'Home', 'Road', 'L10', 'Strk'].map((h) => (
+              <th key={h} data-align="end">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((s, i) => {
+            const t = team(s.team);
+            return (
+              // The whole row opens the team; the name is the real link for keyboards and screen readers.
+              <tr key={s.team} data-highlight={mine.includes(s.team) || undefined} data-break={cut !== undefined && i === cut - 1 ? 'strong' : undefined}>
+                <td>
+                  <Stack direction="row" align="center" gap="small">
+                    <Text as="span" size="xSmall" tone="faint" className="seed">{i + 1}</Text>
+                    <Logo abbr={s.team} size={28} />
+                    <Link href={`/teams/${s.team}`} data-row-link className="plain">
+                      <Text as="span" size="small" weight="semibold" tone="inherit">{t ? t.name : s.team}</Text>
+                    </Link>
+                    {mine.includes(s.team) && <MineDot />}
+                  </Stack>
+                </td>
+                {[s.gp, s.wins, s.losses, s.otl].map((v, k) => <td key={k} data-align="end">{v}</td>)}
+                <td data-align="end"><Text as="span" size="inherit" weight="semibold" tone="strong">{s.points}</Text></td>
+                {[pct(s), s.rw, s.gf, s.ga, diff(s), s.home, s.road, s.lastTen, s.streak].map((v, k) => <td key={k} data-align="end">{v}</td>)}
+              </tr>
+            );
+          })}
+        </tbody>
+      </SimpleTable>
+    </Stack>
   );
 }
 
@@ -89,13 +62,13 @@ function WildCard({ conf, rows, mine }: { conf: Conference; rows: Standing[]; mi
   const inTop = new Set(top.flatMap((x) => x.rows.map((r) => r.team)));
   const rest = rows.filter((r) => r.conf === conf && !inTop.has(r.team));
   return (
-    <div className="std-conf">
-      <Heading level={2} className="disp h2 conf-head">{conf}</Heading>
+    <Stack gap="2xLarge">
+      <Heading level={2} size="3xLarge">{conf}</Heading>
       {top.map(({ d, rows: r }) => (
         <Table key={d.division} title={d.division} rows={r} mine={mine} label={`${d.division} top three`} />
       ))}
       <Table title="Wild card" rows={rest} mine={mine} cut={2} label={`${conf} wild card`} />
-    </div>
+    </Stack>
   );
 }
 
@@ -105,47 +78,49 @@ export function Standings() {
   const [view, setView] = useState<View>('division');
   const rows = data?.rows ?? [];
   return (
-    <>
-      <div className="daybar">
-        <Heading level={1} className="disp h1">The Standings</Heading>
-        <div className="btn-row" role="group" aria-label="Standings view">
-          {(['division', 'wildcard'] as const).map((v) => (
-            <Button key={v} className="btn" aria-pressed={view === v} onClick={() => setView(v)}>
-              {v === 'division' ? 'Division' : 'Wild card'}
-            </Button>
-          ))}
-        </div>
-      </div>
-      <div style={{ height: 56 }} />
-      {isPending && <Text className="empty">Loading…</Text>}
-      {error && <Text className="empty">Couldn’t load standings.</Text>}
-      {data && rows.length === 0 && <Text className="empty">No standings yet. The server saves them after its first sync.</Text>}
+    <Stack gap="4xLarge">
+      <PageHeader
+        title="The Standings"
+        size="6xLarge"
+        subtitle={data?.day ? <Text as="span" size="small" mono tone="muted">As of {formatLongDay(data.day)}</Text> : undefined}
+        actions={
+          <Stack direction="row" gap="small" role="group" aria-label="Standings view">
+            {(['division', 'wildcard'] as const).map((v) => (
+              <Toggle key={v} pressed={view === v} onPressedChange={() => setView(v)}>
+                {v === 'division' ? 'Division' : 'Wild card'}
+              </Toggle>
+            ))}
+          </Stack>
+        }
+      />
+      {isPending && <Text tone="muted">Loading…</Text>}
+      {error && <EmptyState title="Couldn’t load standings" />}
+      {data && rows.length === 0 && <EmptyState title="No standings yet" description="The server saves them after its first sync." />}
       {rows.length > 0 && (
         <>
-          <div className="conf-grid">
+          <Grid minColumnWidth="34rem" gap="4xLarge">
             {(['East', 'West'] as const).map((conf) =>
               view === 'wildcard' ? (
                 <WildCard key={conf} conf={conf} rows={rows} mine={teams} />
               ) : (
-                <div key={conf} className="std-conf">
-                  <Heading level={2} className="disp h2 conf-head">{conf}</Heading>
+                <Stack key={conf} gap="2xLarge">
+                  <Heading level={2} size="3xLarge">{conf}</Heading>
                   {DIVISIONS.filter((d) => d.conf === conf).map((d) => (
                     <Table key={d.division} title={d.division} rows={rows.filter((r) => r.division === d.division)} mine={teams} cut={3} label={`${d.division} Division`} />
                   ))}
-                </div>
+                </Stack>
               ),
             )}
-          </div>
-          <Text className="foot">
+          </Grid>
+          <Text size="small" tone="muted" className="narrow-copy">
             {view === 'division'
               ? 'Heavy rule: the top three in each division make the playoffs.'
               : 'Each division’s top three make the playoffs, and so do the two best of the rest in each conference (heavy rule).'}{' '}
             Two points a win, one for an overtime or shootout loss (OT). RW: regulation wins, the first tiebreaker.{' '}
-            <span className="mine-dot" aria-hidden="true" /> teams you follow.
-            {data?.day && ` As of ${formatLongDay(data.day)}.`}
+            <MineDot /> teams you follow.
           </Text>
         </>
       )}
-    </>
+    </Stack>
   );
 }

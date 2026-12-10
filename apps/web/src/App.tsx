@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, Link as RouterLink, Navigate, Route, Routes, useLocation } from 'react-router';
-import { Container, LinkProvider, Link, matchHref, SiteFooter, Text, type LinkComponentProps } from '@mozabes/ygg-ui';
+import { Container, EmptyState, LinkProvider, Link, matchHref, SiteFooter, Stack, Text, type LinkComponentProps } from '@mozabes/ygg-ui';
 import type { ReactNode } from 'react';
 import { Masthead } from './components/Masthead';
 import { About } from './pages/About';
@@ -45,19 +45,19 @@ export function App() {
                 <Route path="/games/:id" element={<Game />} />
                 <Route path="/settings" element={<Settings />} />
                 <Route path="/about" element={<About />} />
-                <Route path="*" element={<Text className="empty">Nothing here.</Text>} />
+                <Route path="*" element={<EmptyState title="Nothing here" />} />
               </Routes>
             </main>
             <SiteFooter
               className="site-foot"
               end={
-                <span className="foot-end">
-                  <Text as="span" size="inherit" className="muted">Data from ESPN · Highlights from the NHL on YouTube</Text>
+                <Stack direction="row" gap="large" wrap as="span">
+                  <Text as="span" size="inherit" tone="muted">Data from ESPN · Highlights from the NHL on YouTube</Text>
                   <Link href="/about">About this site</Link>
-                </span>
+                </Stack>
               }
             >
-              Made by <Link href="https://mikeobrien.io">Mike O’Brien</Link> with <Link href="https://github.com/mozabes/ygg-ui">ygg-ui</Link>.
+              Made by <Link href="https://mikeobrien.io">Mike O’Brien</Link> with <Link href="https://mozabes.github.io/ygg-ui/">ygg-ui</Link>.
             </SiteFooter>
           </Container>
         </Routing>

@@ -1,6 +1,4 @@
-import { Button, Heading, Link, Text } from '@mozabes/ygg-ui';
-// ygg-ui gap: Button with href forwards only aria-label, so it can't carry aria-current; the
-// day links are Links styled as buttons (.btn) instead.
+import { Button, EmptyState, Grid, Heading, Link, PageHeader, RowList, Section, Stack, Text } from '@mozabes/ygg-ui';
 import { useParams } from 'react-router';
 import { addDays, easternDay, isDay, type Game } from '@ygg-nhl/shared';
 import { GameFeature, GameRow } from '../components/Games';
@@ -11,20 +9,20 @@ import { usePrefs } from '../lib/prefs';
 /** Yesterday's results or tomorrow's slate, beside the main day. */
 function Neighbor({ day, title, games, pending }: { day: string; title: string; games: Game[]; pending: boolean }) {
   return (
-    <section className="neighbor">
-      <div className="neighbor-head">
-        <Heading level={2} className="disp h2">{title}</Heading>
-        <Link href={day === easternDay() ? '/' : `/day/${day}`} className="mono muted" style={{ fontSize: 13 }}>
-          {formatWeekday(day)} {formatShortDay(day)} →
+    <Stack as="section" gap="medium">
+      <Stack direction="row" justify="between" align="baseline" gap="medium">
+        <Heading level={2} size="2xLarge">{title}</Heading>
+        <Link href={day === easternDay() ? '/' : `/day/${day}`} variant="muted">
+          <Text as="span" size="xSmall" mono tone="inherit">{formatWeekday(day)} {formatShortDay(day)} →</Text>
         </Link>
-      </div>
-      <div className="rows">
+      </Stack>
+      <RowList>
         {games.map((g) => (
           <GameRow key={g.id} game={g} compact />
         ))}
-      </div>
-      {!pending && games.length === 0 && <Text className="empty">No games.</Text>}
-    </section>
+      </RowList>
+      {!pending && games.length === 0 && <Text tone="muted">No games.</Text>}
+    </Stack>
   );
 }
 
@@ -45,65 +43,69 @@ export function Day() {
   const isToday = day === today;
   const quiet = !main.isPending && games.length === 0;
   const allQuiet = quiet && before.data?.games.length === 0 && after.data?.games.length === 0;
+  const summary = main.isPending
+    ? 'Loading…'
+    : `${quiet ? (isToday ? formatLongDay(day) : 'Off night') : `${games.length} game${games.length === 1 ? '' : 's'}`}${mine.length > 0 ? ` · ${mine.length} with your teams` : ''} · times in ${zoneName()}`;
 
   return (
-    <>
-      <div className="daybar">
-        <Heading level={1} className={`disp h1 ${quiet ? 'accent' : ''}`}>{quiet ? `No games ${isToday ? 'tonight' : formatLongDay(day)}` : dayTitle(day)}</Heading>
-        <nav className="btn-row" aria-label="Days">
-          {[prev, day, next].map((d) => (
-            <Button key={d} href={d === today ? '/' : `/day/${d}`} className="btn mono" aria-current={d === day ? 'page' : undefined}>
-              {formatWeekday(d)} {formatShortDay(d)}
-            </Button>
-          ))}
-        </nav>
-      </div>
-      <Text className="mono muted lede" style={{ marginTop: 20 }}>
-        {main.isPending ? 'Loading…' : quiet ? (isToday ? formatLongDay(day) : 'Off night') : `${games.length} game${games.length === 1 ? '' : 's'}`}
-        {mine.length > 0 && ` · ${mine.length} with your teams`} · times in {zoneName()}
-      </Text>
-      {main.error && <Text className="empty">Couldn’t load games: {String(main.error.message)}</Text>}
+    <Stack gap="4xLarge">
+      <PageHeader
+        title={<Text as="span" size="inherit" tone={quiet ? 'accent' : 'inherit'}>{quiet ? `No games ${isToday ? 'tonight' : formatLongDay(day)}` : dayTitle(day)}</Text>}
+        size="6xLarge"
+        subtitle={<Text as="span" size="small" mono tone="muted">{summary}</Text>}
+        actions={
+          <Stack as="nav" direction="row" gap="small" wrap aria-label="Days">
+            {[prev, day, next].map((d) => (
+              <Button key={d} href={d === today ? '/' : `/day/${d}`} variant={d === day ? 'primary' : 'default'} aria-current={d === day ? 'page' : undefined}>
+                {formatWeekday(d)} {formatShortDay(d)}
+              </Button>
+            ))}
+          </Stack>
+        }
+      />
+
+      {main.error && <EmptyState title="Couldn’t load games" description={String(main.error.message)} />}
       {allQuiet && main.data?.nextDay && (
-        <Text className="foot">
+        <Text>
           Next games: <Link href={`/day/${main.data.nextDay}`}>{formatLongDay(main.data.nextDay)}</Link>
         </Text>
       )}
 
       {mine.length > 0 && (
-        <section>
-          <Heading level={2} className="disp h2">Your teams</Heading>
-          <div className="features">
+        <Section title="Your teams" size="large">
+          <Grid minColumnWidth="20rem" gap="3xLarge">
             {mine.map((g) => (
               <GameFeature key={g.id} game={g} mine={prefs.teams} />
             ))}
-          </div>
-        </section>
+          </Grid>
+        </Section>
       )}
 
       {rest.length > 0 && (
-        <section className={mine.length > 0 ? 'section' : ''}>
-          <Heading level={2} className="disp h2">{mine.length > 0 ? 'Around the league' : 'All games'}</Heading>
-          <div className="rows">
+        <Section title={mine.length > 0 ? 'Around the league' : 'All games'} size="large" divider={mine.length > 0 ? 'heavy' : false}>
+          <RowList>
             {rest.map((g) => (
               <GameRow key={g.id} game={g} />
             ))}
-          </div>
-        </section>
+          </RowList>
+        </Section>
       )}
 
       {/* Only tonight gets last night's results and tomorrow's slate; other days stand alone. */}
       {isToday && (
-        <div className={`neighbors ${quiet ? '' : 'section thin'}`}>
-          <Neighbor day={prev} title="Last night" games={before.data?.games ?? []} pending={before.isPending} />
-          <Neighbor day={next} title="Tomorrow" games={after.data?.games ?? []} pending={after.isPending} />
-        </div>
+        <Section divider={!quiet} aria-label="Last night and tomorrow">
+          <Grid minColumnWidth="30rem" gap="4xLarge">
+            <Neighbor day={prev} title="Last night" games={before.data?.games ?? []} pending={before.isPending} />
+            <Neighbor day={next} title="Tomorrow" games={after.data?.games ?? []} pending={after.isPending} />
+          </Grid>
+        </Section>
       )}
 
       {games.length > 0 && prefs.teams.length === 0 && (
-        <Text className="foot" style={{ marginTop: 40 }}>
+        <Text tone="muted">
           Want your teams on top? Follow them in <Link href="/settings">Settings</Link>.
         </Text>
       )}
-    </>
+    </Stack>
   );
 }

@@ -38,6 +38,18 @@
   --ygg-button-font-weight: var(--ygg-font-weight-semibold);
   --ygg-container-max: 77.5rem;
   --ygg-row-padding: 1.125rem 0.75rem;
+
+  /* Headlines: Saira Condensed in capitals, like a sports page. */
+  --ygg-heading-font-weight: 700;
+  --ygg-heading-text-transform: uppercase;
+  --ygg-heading-letter-spacing: 0.01em;
+  /* Rink markings: heavy rules are the goal line, thin ones the blue line. */
+  --ygg-section-divider-heavy: 6px solid var(--ygg-text-strong);
+  --ygg-section-divider: 2px solid var(--ygg-color-blue-500);
+  --ygg-section-divider-space: 28px;
+  --ygg-section-space: 0; /* pages are Stacks; their gap spaces the sections */
+  --ygg-table-header-text-transform: uppercase;
+  --ygg-table-header-letter-spacing: 0.08em;
 }
 
 /* White and navy: the default, also when no theme class is set. */

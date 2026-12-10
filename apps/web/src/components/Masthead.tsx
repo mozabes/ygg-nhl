@@ -1,20 +1,16 @@
-import { Button, Link, MoonIcon, Navbar, Stack, SunIcon, Text, useIsLinkActive } from '@mozabes/ygg-ui';
+import { Link, Navbar, Stack, Text, ThemeToggle, useIsLinkActive } from '@mozabes/ygg-ui';
+import type { ReactNode } from 'react';
 import { easternDay, seasonFor, seasonLabel } from '@ygg-nhl/shared';
-import { applyTheme, useIsDark } from '../lib/theme';
+import { applyTheme, isDark } from '../lib/theme';
 import { formatLongDay } from '../lib/format';
 
-function ThemeButton() {
-  const dark = useIsDark();
-  return (
-    <Button className="icon-btn" onClick={() => applyTheme(dark ? 'light' : 'dark')} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}>
-      {dark ? <SunIcon /> : <MoonIcon />}
-    </Button>
-  );
-}
-
-function NavItem({ href, end, children }: { href: string; end?: boolean; children: React.ReactNode }) {
+function NavItem({ href, end, children }: { href: string; end?: boolean; children: ReactNode }) {
   const active = useIsLinkActive()(href, end);
-  return <Link href={href} className="nav-link" aria-current={active ? 'page' : undefined}>{children}</Link>;
+  return (
+    <Link href={href} aria-current={active ? 'page' : undefined}>
+      <Text as="span" size="small" weight="semibold" tone="inherit">{children}</Text>
+    </Link>
+  );
 }
 
 /* The paper's masthead: title row, a heavy rule, then the section links on their own row. */
@@ -25,18 +21,19 @@ export function Masthead() {
       stacked
       plainLinks
       navLabel="Main"
-      className="mast"
       brand={
-        <Link href="/" className="disp mast-title">
-          YGG <Text as="span" size="inherit" className="accent">NHL</Text>
+        <Link href="/" className="plain">
+          <Text as="span" size="5xLarge" display>
+            YGG <Text as="span" size="inherit" tone="accent">NHL</Text>
+          </Text>
         </Link>
       }
       actions={
-        <Stack direction="row" align="center" className="mast-right">
-          <Text as="span" size="inherit" className="mono">
+        <Stack direction="row" align="center" gap="large">
+          <Text as="span" size="small" mono>
             {formatLongDay(today)} · {seasonLabel(seasonFor(today))}
           </Text>
-          <ThemeButton />
+          <ThemeToggle target="html" defaultTheme={isDark() ? 'dark' : 'light'} onChange={(t) => applyTheme(t === 'light' ? 'light' : 'dark')} />
         </Stack>
       }
     >

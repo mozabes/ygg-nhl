@@ -1,4 +1,4 @@
-import { Eyebrow, Text } from '@mozabes/ygg-ui';
+import { Divider, Eyebrow, Stack, Text } from '@mozabes/ygg-ui';
 import { resolveWatch, type Game } from '@ygg-nhl/shared';
 import { listing } from '@mozabes/ygg-sports/web';
 import { usePrefs } from '../lib/prefs';
@@ -9,14 +9,23 @@ export function useWatch(game: Game) {
   return { ...resolveWatch(game, prefs), configured: prefs.services.length > 0 };
 }
 
-
 function Block({ label, main, lit, note }: { label: string; main: string; lit: boolean; note?: string }) {
   return (
-    <div className="watch">
-      <Eyebrow marker={false} className="kicker muted">{label}</Eyebrow>
-      <Text as="div" size="inherit" className={`watch-main ${lit ? 'accent' : 'muted'}`}>{main}</Text>
-      {note && <Text as="div" size="inherit" className="watch-note">{note}</Text>}
-    </div>
+    <Stack gap="xSmall">
+      <Divider spacing="none" />
+      <Eyebrow marker={false}>{label}</Eyebrow>
+      <Answer lit={lit}>{main}</Answer>
+      {note && <Text size="small" tone="muted">{note}</Text>}
+    </Stack>
+  );
+}
+
+/** The answer itself, in the headline face. */
+function Answer({ lit, children }: { lit: boolean; children: string }) {
+  return (
+    <Text as="div" size="2xLarge" display tone={lit ? 'accent' : 'muted'}>
+      {children}
+    </Text>
   );
 }
 
@@ -52,12 +61,14 @@ export function WatchInline({ game }: { game: Game }) {
   if (game.state === 'post') return null;
   const l = listing(game);
   const raw = [l.national, l.local].filter(Boolean).join(' / ');
-  if (!raw) return <Text as="span" size="inherit" className="muted">Not posted yet</Text>;
+  if (!raw) return <Text as="span" size="small" tone="muted">Not posted yet</Text>;
   const answer = w.configured && w.options.length > 0 ? w.options.map((o) => o.label).join(' · ') : null;
+  const top = answer ?? l.national;
+  const below = answer ? raw : l.local;
   return (
-    <span className="watch-inline">
-      {answer ? <Text as="span" size="inherit" className="accent">{answer}</Text> : l.national ? <Text as="span" size="inherit" className="accent">{l.national}</Text> : null}
-      <Text as="span" size="inherit" className="muted">{answer ? raw : l.local}</Text>
-    </span>
+    <Stack gap="3xSmall">
+      {top && <Text as="span" size="small" tone="accent">{top}</Text>}
+      {below && <Text as="span" size="xSmall" tone="muted">{below}</Text>}
+    </Stack>
   );
 }

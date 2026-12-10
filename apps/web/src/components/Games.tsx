@@ -1,45 +1,42 @@
-import { Card, Link, Tag, Text } from '@mozabes/ygg-ui';
+import { Card, Row, Stack, Tag, Text } from '@mozabes/ygg-ui';
 import { gameTag, type Game } from '@ygg-nhl/shared';
 import { shortName, statusText, winner } from '../lib/format';
 import { Logo } from './Logo';
 import { WatchBlock, WatchInline } from './Watch';
 
-const scoreOf = (g: Game, side: 'home' | 'away') => (side === 'home' ? g.homeScore : g.awayScore);
+/** The accent dot after a team you follow. */
+export const MineDot = () => <span className="mine-dot" role="img" aria-label="following" />;
 
 export function GameFeature({ game: g, mine }: { game: Game; mine: string[] }) {
   const win = winner(g);
   const line = (side: 'home' | 'away') => {
     const abbr = side === 'home' ? g.home : g.away;
     const rec = side === 'home' ? g.homeRecord : g.awayRecord;
-    const score = scoreOf(g, side);
-    const dim = win !== null && win !== abbr;
+    const score = side === 'home' ? g.homeScore : g.awayScore;
+    const tone = win !== null && win !== abbr ? 'faint' : 'default';
     return (
-      <>
-        <Logo abbr={abbr} size={56} />
-        <Text as="span" size="inherit" className={`disp with-dot ${dim ? 'loser' : ''}`}>
-          <span>
-            {side === 'home' && <span className="loser">@ </span>}
-            {abbr}
-          </span>
-          {mine.includes(abbr) && <span className="mine-dot" role="img" aria-label="following" />}
+      <Row padded={false} gap="medium" start={<Logo abbr={abbr} size={56} />} end={<Text as="span" size={score === null ? 'small' : '4xLarge'} display={score !== null} mono={score === null} tone={score === null ? 'muted' : tone}>{score ?? rec ?? ''}</Text>}>
+        <Text as="span" size="4xLarge" display tone={tone} className="with-dot">
+          {side === 'home' && <Text as="span" size="inherit" tone="faint">@ </Text>}
+          {abbr}
+          {mine.includes(abbr) && <MineDot />}
         </Text>
-        <Text as="span" size="inherit" className={`mono ${score === null ? 'muted' : `disp score ${dim ? 'loser' : ''}`}`}>{score ?? rec ?? ''}</Text>
-      </>
+      </Row>
     );
   };
   return (
     <Card href={`/games/${g.id}`} variant="ghost" padded={false} gap="large" className="feature">
-      <div className="feature-status mono">
-        <span className="with-tag">
-          <span className={g.state === 'in' ? 'accent' : ''}>{statusText(g)}</span>
+      <Stack direction="row" justify="between" align="center" gap="medium">
+        <Stack direction="row" align="center" gap="small">
+          <Text as="span" size="small" mono tone={g.state === 'in' ? 'accent' : 'default'}>{statusText(g)}</Text>
           <GameTag game={g} />
-        </span>
-        <span className="muted">{shortName(mine.includes(g.away) ? g.away : g.home)}</span>
-      </div>
-      <div className="feature-teams">
+        </Stack>
+        <Text as="span" size="small" mono tone="muted">{shortName(mine.includes(g.away) ? g.away : g.home)}</Text>
+      </Stack>
+      <Stack gap="small">
         {line('away')}
         {line('home')}
-      </div>
+      </Stack>
       <WatchBlock game={g} />
     </Card>
   );
@@ -48,29 +45,52 @@ export function GameFeature({ game: g, mine }: { game: Game; mine: string[] }) {
 /** ESPN's note on special games (playoff rounds, outdoor games); nothing for ordinary ones. */
 export function GameTag({ game }: { game: Game }) {
   const label = gameTag(game);
-  return label ? <Tag variant="primary" className="game-tag">{label}</Tag> : null;
+  return label ? <Tag variant="primary">{label}</Tag> : null;
 }
 
-export function GameRow({ game: g, label, compact = false }: { game: Game; label?: string; compact?: boolean }) {
+function Matchup({ game: g, size }: { game: Game; size: 'medium' | 'large' }) {
   const win = winner(g);
   const team = (abbr: string, score: number | null) => (
-    <span className={`row-team ${win && win !== abbr ? 'loser' : ''}`}>
-      <Logo abbr={abbr} size={40} />
-      {abbr}
-      {score !== null && <span className="mono"> {score}</span>}
-    </span>
+    <Stack direction="row" align="center" gap="small" as="span">
+      <Logo abbr={abbr} size={32} />
+      <Text as="span" size={size} weight="semibold" tone={win && win !== abbr ? 'faint' : 'default'}>
+        {abbr}
+        {score !== null && <Text as="span" size="inherit" mono> {score}</Text>}
+      </Text>
+    </Stack>
   );
   return (
-    <Link href={`/games/${g.id}`} className={`row ${compact ? 'compact' : ''}`}>
-      <span className={`mono ${g.state === 'in' ? 'accent' : 'muted'}`}>{label ?? statusText(g)}</span>
-      <span className="row-match">
-        {team(g.away, g.awayScore)} <span className="muted">at</span> {team(g.home, g.homeScore)}
-        <GameTag game={g} />
-      </span>
-      <span className="row-watch">
+    <Stack direction="row" align="center" gap="small" wrap>
+      {team(g.away, g.awayScore)}
+      <Text as="span" size={size} tone="muted">at</Text>
+      {team(g.home, g.homeScore)}
+      <GameTag game={g} />
+    </Stack>
+  );
+}
+
+/** One game in a list: time | matchup | where to watch | highlights or box. Compact rows put the watch line under the matchup. */
+export function GameRow({ game: g, label, compact = false }: { game: Game; label?: string; compact?: boolean }) {
+  const time = <Text as="span" size="small" mono tone={g.state === 'in' ? 'accent' : 'muted'}>{label ?? statusText(g)}</Text>;
+  if (compact) {
+    return (
+      <Row href={`/games/${g.id}`} start={time} startWidth="4.75rem" align="start">
+        <Matchup game={g} size="medium" />
         <WatchInline game={g} />
-      </span>
-      {!compact && <span className={`row-end ${g.highlight ? 'accent' : 'muted'}`}>{g.state === 'post' ? (g.highlight ? '▶ Highlights' : 'Box') : ''}</span>}
-    </Link>
+      </Row>
+    );
+  }
+  return (
+    <Row
+      href={`/games/${g.id}`}
+      start={time}
+      startWidth="4.75rem"
+      gap="large"
+      detail={<WatchInline game={g} />}
+      detailWidth={0.7}
+      end={g.state === 'post' ? <Text as="span" size="xSmall" mono tone={g.highlight ? 'accent' : 'muted'}>{g.highlight ? '▶ Highlights' : 'Box'}</Text> : undefined}
+    >
+      <Matchup game={g} size="large" />
+    </Row>
   );
 }

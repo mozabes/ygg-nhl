@@ -1,4 +1,4 @@
-import { Heading, Link, Toggle } from '@mozabes/ygg-ui';
+import { Grid, Heading, Link, Row, Stack, Toggle } from '@mozabes/ygg-ui';
 import { TEAMS, type Conference } from '@ygg-nhl/shared';
 import { toggleTeam, usePrefs } from '../lib/prefs';
 import { Logo } from './Logo';
@@ -7,7 +7,7 @@ export function FollowButton({ abbr, name }: { abbr: string; name: string }) {
   const { teams } = usePrefs();
   const on = teams.includes(abbr);
   return (
-    <Toggle pressed={on} onPressedChange={() => toggleTeam(abbr)} className="follow" aria-label={`Follow the ${name}`}>
+    <Toggle pressed={on} onPressedChange={() => toggleTeam(abbr)} aria-label={`Follow the ${name}`}>
       {on ? 'Following' : 'Follow'}
     </Toggle>
   );
@@ -17,23 +17,21 @@ export function FollowButton({ abbr, name }: { abbr: string; name: string }) {
 export function TeamList() {
   const conf = (c: Conference) => TEAMS.filter((t) => t.conf === c).sort((a, b) => a.city.localeCompare(b.city));
   return (
-    <div className="conf-lists">
+    <Stack gap="2xLarge">
       {(['East', 'West'] as const).map((c) => (
-        <section key={c}>
-          <Heading level={3} className="disp conf-title">{c}</Heading>
-          <div className="team-grid">
+        <Stack key={c} as="section" gap="small">
+          <Heading level={3} size="xLarge" tone="muted">{c}</Heading>
+          <Grid minColumnWidth="21rem" gap="none" className="team-grid">
             {conf(c).map((t) => (
-              <div key={t.abbr} className="team-cell">
-                <Link href={`/teams/${t.abbr}`} className="team-name">
-                  <Logo abbr={t.abbr} size={36} />
+              <Row key={t.abbr} padded={false} className="team-cell" start={<Logo abbr={t.abbr} size={36} />} end={<FollowButton abbr={t.abbr} name={t.name} />}>
+                <Link href={`/teams/${t.abbr}`} className="plain">
                   {t.city} {t.name}
                 </Link>
-                <FollowButton abbr={t.abbr} name={t.name} />
-              </div>
+              </Row>
             ))}
-          </div>
-        </section>
+          </Grid>
+        </Stack>
       ))}
-    </div>
+    </Stack>
   );
 }
