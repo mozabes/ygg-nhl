@@ -37,7 +37,7 @@ export function About() {
 
       <section>
         <Text className="muted">
-          Built with <Link href="https://github.com/mozabes/ygg-ui">ygg-ui</Link>.
+          Built with <Link href="https://mozabes.github.io/ygg-ui/">ygg-ui</Link>.
         </Text>
       </section>
     </div>
