@@ -62,4 +62,3 @@ export function matchHighlight(title: string): HighlightMatch | null {
 
 /** The NHL's YouTube channel, and its uploads playlist (UC… → UU…). */
 export const CHANNEL_ID = 'UCqFMzb-4AUf6WAIbl132QKA';
-export const UPLOADS_PLAYLIST = `UU${CHANNEL_ID.slice(2)}`;

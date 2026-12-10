@@ -5,9 +5,9 @@
  */
 import { addDays, easternDay, isDay } from '@ygg-nhl/shared';
 import { matchHighlight } from '@ygg-nhl/shared';
-import { allUploads, countFinishedGames, gamesMissingHighlights } from './db';
+import { uploads as uploadStore, countFinishedGames, gamesMissingHighlights } from './db';
 import { backfillHighlights, matchStored, syncRecentHighlights } from './highlights';
-import { usageToday } from './quota';
+import { quota } from './quota';
 import { syncBoxes, syncDays, syncNextSlate, syncStandings } from './sync';
 
 const [cmd, a, b] = process.argv.slice(2);
@@ -44,11 +44,11 @@ if (cmd === 'sync') {
 function report() {
   const missing = gamesMissingHighlights();
   const total = countFinishedGames();
-  const uploads = allUploads();
+  const uploads = uploadStore.all();
   console.log(`${total - missing.length} of ${total} finished games have full highlights; ${uploads.length} uploads stored`);
   if (missing.length) console.log(`missing:\n${missing.map((g) => `  ${g.day} ${g.away} at ${g.home}`).join('\n')}`);
   const odd = uploads.filter((u) => /highlights/i.test(u.title) && !matchHighlight(u.title)).map((u) => `  ${u.published.slice(0, 10)}  ${u.title}`);
   if (odd.length) console.log(`highlight titles not matched (${odd.length}):\n${odd.join('\n')}`);
-  const u = usageToday();
+  const u = quota.usageToday();
   console.log(`YouTube quota today (${u.day} Pacific): ${u.units} of ${u.budget} units${u.blocked ? ', paused' : ''}`);
 }
