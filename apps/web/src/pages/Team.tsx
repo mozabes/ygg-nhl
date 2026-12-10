@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { seasonLabel, team as findTeam } from '@ygg-nhl/shared';
 import { GameFeature } from '../components/Games';
 import { useStandings, useTeamGames } from '../lib/api';
-import { formatShortDay, teamName, tipTime } from '../lib/format';
+import { formatShortDay, shortName, tipTime } from '../lib/format';
 import { usePrefs } from '../lib/prefs';
 import { Logo } from '../components/Logo';
 import { FollowButton } from '../components/TeamList';
@@ -79,7 +79,7 @@ export function Team() {
                       <Stack direction="row" align="center" gap="small">
                         <Text as="span" size="inherit" tone="muted" className="vs">{home ? 'vs' : 'at'}</Text>
                         <Logo abbr={home ? g.away : g.home} size={28} />
-                        <Text as="span" size="inherit" weight="semibold">{teamName(home ? g.away : g.home)}</Text>
+                        <Text as="span" size="inherit" weight="semibold">{shortName(home ? g.away : g.home)}</Text>
                       </Stack>
                     </td>
                     <td><Text as="span" size="inherit" weight="semibold" tone={won ? 'default' : 'accent'}>{result}</Text></td>
@@ -101,13 +101,13 @@ export function Team() {
                 key={g.id}
                 href={`/games/${g.id}`}
                 start={<Text as="span" size="small" mono tone="muted">{formatShortDay(g.day)}</Text>}
-                startWidth="6.5rem"
+                startWidth="4.75rem"
                 gap="large"
                 end={<Text as="span" size="small" mono tone="muted">{tipTime(g.start)}</Text>}
               >
                 <Stack direction="row" align="center" gap="small">
                   <Logo abbr={g.home === abbr ? g.away : g.home} size={32} />
-                  <Text as="span" size="large" weight="semibold">{g.home === abbr ? `vs ${teamName(g.away)}` : `at ${teamName(g.home)}`}</Text>
+                  <Text as="span" size="large" weight="semibold" lines={1}>{g.home === abbr ? `vs ${shortName(g.away)}` : `at ${shortName(g.home)}`}</Text>
                 </Stack>
               </Row>
             ))}

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { EmptyState, Grid, Heading, Link, PageHeader, SimpleTable, Stack, Text, Toggle } from '@mozabes/ygg-ui';
+import { EmptyState, Heading, Link, PageHeader, SimpleTable, Stack, Text, Toggle } from '@mozabes/ygg-ui';
 import { DIVISIONS, team, type Conference, type Standing } from '@ygg-nhl/shared';
 import { MineDot } from '../components/Games';
 import { Logo } from '../components/Logo';
@@ -98,7 +98,7 @@ export function Standings() {
       {data && rows.length === 0 && <EmptyState title="No standings yet" description="The server saves them after its first sync." />}
       {rows.length > 0 && (
         <>
-          <Grid minColumnWidth="34rem" gap="4xLarge">
+          <Stack gap="4xLarge">
             {(['East', 'West'] as const).map((conf) =>
               view === 'wildcard' ? (
                 <WildCard key={conf} conf={conf} rows={rows} mine={teams} />
@@ -111,7 +111,7 @@ export function Standings() {
                 </Stack>
               ),
             )}
-          </Grid>
+          </Stack>
           <Text size="small" tone="muted" className="narrow-copy">
             {view === 'division'
               ? 'Heavy rule: the top three in each division make the playoffs.'
