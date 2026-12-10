@@ -10,7 +10,7 @@ export function Settings() {
 
   return (
     <Stack gap="4xLarge">
-      <PageHeader title="Settings" size="6xLarge" subtitle={<Text as="span" tone="muted">Saved in this browser only. No account needed.</Text>} />
+      <PageHeader title="Settings" size="5xLarge" subtitle={<Text as="span" tone="muted">Saved in this browser only. No account needed.</Text>} />
 
       <Section title="Teams you follow" divider="heavy">
         <TeamList />

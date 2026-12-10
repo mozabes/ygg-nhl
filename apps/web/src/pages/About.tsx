@@ -9,7 +9,7 @@ function Draft({ children }: { children: string }) {
 export function About() {
   return (
     <Stack gap="4xLarge">
-      <PageHeader title="About this site" size="6xLarge" subtitle={<Text as="span" tone="muted">Why ygg-nhl exists.</Text>} />
+      <PageHeader title="About this site" size="5xLarge" subtitle={<Text as="span" tone="muted">Why ygg-nhl exists.</Text>} />
       <Container size="small" centered={false} gutter={false}>
         <Stack gap="3xLarge">
           <Section title="Why this exists" size="medium">

@@ -51,7 +51,7 @@ export function Day() {
     <Stack gap="4xLarge">
       <PageHeader
         title={<Text as="span" size="inherit" tone={quiet ? 'accent' : 'inherit'}>{quiet ? `No games ${isToday ? 'tonight' : formatLongDay(day)}` : dayTitle(day)}</Text>}
-        size="6xLarge"
+        size="5xLarge"
         subtitle={<Text as="span" size="small" mono tone="muted">{summary}</Text>}
         actions={
           <Stack as="nav" direction="row" gap="small" wrap aria-label="Days">
