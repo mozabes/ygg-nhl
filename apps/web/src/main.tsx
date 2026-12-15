@@ -4,6 +4,8 @@ import '@fontsource/saira/600.css';
 import '@fontsource/roboto-mono/400.css';
 import '@fontsource/roboto-mono/600.css';
 import '@mozabes/ygg-ui/styles';
+import '@mozabes/ygg-sports/ui/layout.css';
+import '@mozabes/ygg-sports/ui/content.css';
 import './styles/theme.css';
 import './styles/app.css';
 import { StrictMode } from 'react';

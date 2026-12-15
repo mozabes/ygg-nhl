@@ -1,86 +1,11 @@
 /** Shapes the server returns and the web app reads. */
 import type { Conference, Division } from './teams';
 
-export type GameState = 'pre' | 'in' | 'post';
+import type { GameDetail as SportsGameDetail, StandingsResponse as SportsStandings } from '@mozabes/ygg-sports';
 
-/** Who a broadcast is for: the whole country, or the home or away team's market. */
-export type BroadcastScope = 'national' | 'home' | 'away';
-
-export interface Broadcast {
-  scope: BroadcastScope;
-  /** The name as the source gives it, e.g. "ESPN+", "TNT", "Scripps Sports", "MSG". */
-  name: string;
-  kind: 'tv' | 'streaming';
-}
-
-export interface Game {
-  id: string;
-  season: number;
-  /** 1 preseason, 2 regular season, 3 playoffs (ESPN's numbering). */
-  seasonType: number;
-  /** ISO time of puck drop, UTC. */
-  start: string;
-  /** The day it belongs to (Eastern date), YYYY-MM-DD. */
-  day: string;
-  home: string;
-  away: string;
-  homeScore: number | null;
-  awayScore: number | null;
-  state: GameState;
-  /** "Final", "Final/OT", "Final/SO", "2nd 5:42", "Postponed". */
-  detail: string;
-  /** Goals per period, home and away. Overtime is period 4 (more in the playoffs), a shootout the last. */
-  homeLines: number[];
-  awayLines: number[];
-  homeRecord: string | null;
-  awayRecord: string | null;
-  venue: string | null;
-  broadcasts: Broadcast[];
-  /** ESPN's note on the game, e.g. "Winter Classic", "East 1st Round - Game 3"; null for most games. */
-  note: string | null;
-  /** YouTube video id of the NHL's game highlights, once posted. */
-  highlight: string | null;
-}
-
-export interface Highlight {
-  videoId: string;
-  kind: 'full' | 'extended';
-  title: string;
-}
-
-/** One player's line in one game. `stats` follows its group's `labels`. */
-export interface PlayerLine {
-  id: string;
-  name: string;
-  short: string;
-  jersey: string;
-  pos: string;
-  starter: boolean;
-  /** Didn't play; `reason` says why. */
-  dnp: boolean;
-  reason: string | null;
-  stats: string[];
-}
-
-/** A set of player lines that share columns: forwards, defense, goalies. */
-export interface PlayerGroup {
-  name: string;
-  labels: string[];
-  players: PlayerLine[];
-  totals: string[];
-}
-
-/** One team's box for one game. Team values are as displayed ("28", "40.0"). */
-export interface TeamBox {
-  team: string;
-  stats: Record<string, string>;
-  groups: PlayerGroup[];
-}
-
-export interface GameDetail extends Game {
-  box: TeamBox[];
-  highlights: Highlight[];
-}
+export type { Broadcast, BroadcastScope, Game, GameState, Highlight, PlayerGroup, PlayerLine, TeamBox } from '@mozabes/ygg-sports';
+export type GameDetail = SportsGameDetail;
+export type StandingsResponse = SportsStandings<Standing>;
 
 export interface Standing {
   team: string;
@@ -101,12 +26,6 @@ export interface Standing {
   lastTen: string;
   home: string;
   road: string;
-}
-
-export interface StandingsResponse {
-  /** The day the snapshot was taken (Eastern), or null before the first one. */
-  day: string | null;
-  rows: Standing[];
 }
 
 /** Box stats shown on a game page, in order, with their labels. */
