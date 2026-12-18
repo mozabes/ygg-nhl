@@ -3,7 +3,7 @@
 NHL games, and an answer to **"where do I watch ___ tonight?"** Follow teams and they come first;
 set your TV market and services and every game says how you can watch it. Standings (division and
 wild card), scores, line scores, box scores and the NHL's YouTube highlights. Public, no accounts:
-prefs in `localStorage`. Will live at `nhl.mikeobrien.io` (server 4004, web dev 5197; see
+prefs in `localStorage`. Will live at `ygg-nhl.mikeobrien.io` (server 4004, web dev 5197; see
 `ygg-platform/ports.md`); not deployed. Scaffolded from ygg-nba (same architecture, same rules).
 
 ## Commands
