@@ -73,4 +73,4 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <season s
 - A first visit with no settings shows every game with real broadcast listings; settings only personalize.
 - Spacing generous but not airy; buttons in a row have gaps, never joined.
 - No season player stats or player pages; per-game box lines only.
-- **About page** (`/about`): sections marked `[Draft]` are Mike's to write.
+- **About page** (`/about`): shared copy in ygg-sports; only `about.sources` (in `league.tsx`) is this app's.

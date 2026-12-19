@@ -134,9 +134,6 @@ export const league: UiLeague<Game, Standing, ServiceId> = {
     note: 'Each division’s top three, plus two wild cards a conference. The better division winner plays the second wild card. Every round is best of seven; (H) is the home team in the next game.',
   },
   about: {
-    why: 'The short version: I wanted one place that answers “when is the game, and where can I watch it?”',
-    rant: 'The rant: regional networks folding into team apps and over-the-air stations, ESPN+ blackouts, national exclusives on ESPN, ABC and TNT, and listings posted the day of the game.',
-    does: 'Follow your teams, say where you live and what you pay for, and every game tells you how you can watch it.',
     sources:
       'Schedules, scores, standings and box scores come from ESPN’s public data; highlights are the NHL’s own videos on YouTube. TV listings are whatever the schedule says, run through hand-written rules about who can see what. Nothing here is official.',
   },
