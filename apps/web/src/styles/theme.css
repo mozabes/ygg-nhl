@@ -7,16 +7,10 @@
 :root {
   --ygg-link-color: currentColor;
   --ygg-link-hover-color: var(--ygg-text-accent);
-  --ygg-navbar-background: none;
-  --ygg-navbar-padding: 32px 0 14px;
-  --ygg-navbar-gap: 8px 32px;
-  --ygg-navbar-stack-space: 16px;
-  --ygg-navbar-divider: 4px solid var(--ygg-text-accent);
   --ygg-navbar-border: 2px solid var(--ygg-color-blue-500);
   --ygg-navbar-link-color: var(--ygg-text-strong);
   --ygg-navbar-link-hover-color: var(--ygg-text-strong);
   --ygg-navbar-active-color: var(--ygg-text-accent);
-  --ygg-navbar-active-decoration: none;
   --ygg-site-footer-border: 4px solid var(--ygg-text-accent);
   --ygg-site-footer-padding-block: 20px 0;
   --ygg-site-footer-fine-color: var(--ygg-text-strong);
