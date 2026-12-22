@@ -1,8 +1,10 @@
-import '@fontsource/saira-condensed/700.css';
-import '@fontsource/saira/400.css';
-import '@fontsource/saira/600.css';
-import '@fontsource/roboto-mono/400.css';
-import '@fontsource/roboto-mono/600.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/600.css';
 import '@mozabes/ygg-ui/styles';
 import '@mozabes/ygg-sports/ui/layout.css';
 import '@mozabes/ygg-sports/ui/content.css';

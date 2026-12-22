@@ -51,10 +51,10 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <season s
   Tonight can point at the next game day.
 - **Playoffs** (`/playoffs`): the shared bracket by division (`nhlEntrants` in `league.tsx`: the
   better division winner gets WC2, labels M1 … WC2), four best-of-seven rounds.
-- **Look:** navy and white. `styles/theme.css` (tokens: white sheet, navy ink and accent, steel-blue thin rules; dark flips to a navy sheet with white ink;
-  Saira Condensed / Saira / Roboto Mono, board-rounded controls), light by default.
-  Layout is ygg-ui (Stack, Grid, Row `detail`, Section `divider="heavy"`, SimpleTable row markers);
-  the shell, masthead, day buttons and shared rules come from ygg-sports (`/ui`);
+- **Look:** navy and white: white cards, navy ink and accent, light by default; dark flips to navy with white
+  ink. Fonts (Barlow Condensed / Barlow / JetBrains Mono), rounded
+  cards, spacing and layout are the NFL's look, shared from ygg-sports (`ui/content.css`); `styles/theme.css`
+  is colours only.
   `styles/app.css` holds only hockey-specific bits (none today).
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's NHL logo CDN.
 

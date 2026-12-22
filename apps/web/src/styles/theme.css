@@ -1,70 +1,23 @@
-/* ygg-nhl's ygg-ui theme: navy and white. A white sheet with navy ink and a navy accent, steel blue
-   for the thin rules; Saira Condensed headlines, Saira text, Roboto Mono numbers. Corners rounded
-   like the boards. Light is the default; dark flips it: a navy sheet with white ink and accents.
-   This file only overrides --ygg-* tokens; every colour on the site comes from here.
-   Loaded after @mozabes/ygg-ui/styles. */
-
-:root {
-  --ygg-link-color: currentColor;
-  --ygg-link-hover-color: var(--ygg-text-accent);
-  --ygg-navbar-border: 2px solid var(--ygg-color-blue-500);
-  --ygg-navbar-link-color: var(--ygg-text-strong);
-  --ygg-navbar-link-hover-color: var(--ygg-text-strong);
-  --ygg-navbar-active-color: var(--ygg-text-accent);
-  --ygg-site-footer-border: 4px solid var(--ygg-text-accent);
-  --ygg-site-footer-padding-block: 20px 0;
-  --ygg-site-footer-fine-color: var(--ygg-text-strong);
-  --ygg-site-footer-fine-size: 13px;
-  --ygg-font-sans: 'Saira', system-ui, sans-serif;
-  --ygg-font-mono: 'Roboto Mono', ui-monospace, monospace;
-  --ygg-font-display: 'Saira Condensed', 'Arial Narrow', sans-serif;
-
-  /* rounded like the boards */
-  --ygg-border-radius-small: 4px;
-  --ygg-border-radius-medium: 8px;
-  --ygg-border-radius-large: 12px;
-  --ygg-input-border-radius-small: 4px;
-  --ygg-input-border-radius-medium: 8px;
-  --ygg-input-border-radius-large: 8px;
-  --ygg-button-border-radius: 8px;
-  --ygg-card-border-radius: 0;
-  --ygg-card-shadow: none;
-  --ygg-button-font-weight: var(--ygg-font-weight-semibold);
-  --ygg-container-max: 77.5rem;
-  --ygg-row-padding: 1.125rem 0.75rem;
-
-  /* Headlines: Saira Condensed in capitals, like a sports page. */
-  --ygg-heading-font-weight: 700;
-  --ygg-heading-text-transform: uppercase;
-  --ygg-heading-letter-spacing: 0.01em;
-  /* Rink markings: heavy rules are the goal line, thin ones the blue line. */
-  --ygg-section-divider-heavy: 6px solid var(--ygg-text-strong);
-  --ygg-section-divider: 2px solid var(--ygg-color-blue-500);
-  --ygg-section-divider-space: 28px;
-  --ygg-section-space: 0; /* pages are Stacks; their gap spaces the sections */
-  --ygg-table-header-text-transform: uppercase;
-  --ygg-table-header-letter-spacing: 0.08em;
-}
+/* ygg-nhl's colours, as ygg-ui tokens. Fonts, shapes and spacing are ygg-sports' (ui/content.css). */
 
 /* White and navy: the default, also when no theme class is set. */
 :root,
 :root.ygg-theme-light {
   color-scheme: light;
-  --ygg-body-background-color: #ffffff;
+  --ygg-body-background-color: #eef2f8;
   --ygg-body-color: #0b1f3a;
   --ygg-text-strong: #0b1f3a;
   --ygg-text-muted: #4b5b71;
   --ygg-text-faint: #66758a;
   --ygg-text-accent: #13336b;
-  --ygg-surface-base-color: #ffffff;
-  --ygg-surface-raised-color: #eef2f8;
-  --ygg-surface-raised-color-hover: #e2e9f3;
+  --ygg-surface-base-color: #eef2f8;
+  --ygg-surface-raised-color: #e2e9f3;
+  --ygg-surface-raised-color-hover: #d6e0ee;
   --ygg-surface-border-soft-color: #dde4ee;
   --ygg-panel-background-color: #ffffff;
   --ygg-panel-border-color: #b8c4d6;
   --ygg-card-border-color: #b8c4d6;
   --ygg-input-border-color: #b8c4d6;
-  --ygg-color-blue-500: #5f7aa6;
   --ygg-color-primary-50: color-mix(in oklch, #13336b 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #13336b 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #13336b 32%, white);
@@ -85,21 +38,20 @@
 /* Navy and white: chosen, or the device prefers dark while the theme is "match device". */
 :root.ygg-theme-dark {
   color-scheme: dark;
-  --ygg-body-background-color: #0e2347;
+  --ygg-body-background-color: #0a1a36;
   --ygg-body-color: #ffffff;
   --ygg-text-strong: #ffffff;
   --ygg-text-muted: #b9c6dc;
   --ygg-text-faint: #9aabc6;
   --ygg-text-accent: #ffffff;
-  --ygg-surface-base-color: #0e2347;
-  --ygg-surface-raised-color: #163058;
-  --ygg-surface-raised-color-hover: #1d3a66;
+  --ygg-surface-base-color: #0a1a36;
+  --ygg-surface-raised-color: #183259;
+  --ygg-surface-raised-color-hover: #1f3d6b;
   --ygg-surface-border-soft-color: #22406d;
   --ygg-panel-background-color: #0e2347;
   --ygg-panel-border-color: #3a5888;
   --ygg-card-border-color: #3a5888;
   --ygg-input-border-color: #3a5888;
-  --ygg-color-blue-500: #7f9bc8;
   --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);
@@ -119,21 +71,20 @@
 @media (prefers-color-scheme: dark) {
   :root:where(:not([class*='ygg-theme-'])) {
   color-scheme: dark;
-  --ygg-body-background-color: #0e2347;
+  --ygg-body-background-color: #0a1a36;
   --ygg-body-color: #ffffff;
   --ygg-text-strong: #ffffff;
   --ygg-text-muted: #b9c6dc;
   --ygg-text-faint: #9aabc6;
   --ygg-text-accent: #ffffff;
-  --ygg-surface-base-color: #0e2347;
-  --ygg-surface-raised-color: #163058;
-  --ygg-surface-raised-color-hover: #1d3a66;
+  --ygg-surface-base-color: #0a1a36;
+  --ygg-surface-raised-color: #183259;
+  --ygg-surface-raised-color-hover: #1f3d6b;
   --ygg-surface-border-soft-color: #22406d;
   --ygg-panel-background-color: #0e2347;
   --ygg-panel-border-color: #3a5888;
   --ygg-card-border-color: #3a5888;
   --ygg-input-border-color: #3a5888;
-  --ygg-color-blue-500: #7f9bc8;
   --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);
