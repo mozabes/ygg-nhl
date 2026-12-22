@@ -10,9 +10,9 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fontsource/barlow": "^5.3.1",
-    "@fontsource/barlow-condensed": "^5.3.1",
-    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/roboto-mono": "^5.2.0",
+    "@fontsource/saira": "^5.2.0",
+    "@fontsource/saira-condensed": "^5.2.0",
     "@mozabes/ygg-sports": "file:../../../ygg-sports",
     "@mozabes/ygg-ui": "file:../../../ygg-ui",
     "@tanstack/react-query": "^5.108.5",

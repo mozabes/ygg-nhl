@@ -1,4 +1,27 @@
-/* ygg-nhl's colours, as ygg-ui tokens. Fonts, shapes and spacing are ygg-sports' (ui/content.css). */
+/* ygg-nhl's look, as ygg-ui tokens. The rink: Saira, corners rounded like the boards, the blue line across every card.
+   The layout is ygg-sports' (ui/content.css). */
+
+:root {
+  --ygg-font-sans: 'Saira', system-ui, sans-serif;
+  --ygg-font-mono: 'Roboto Mono', ui-monospace, monospace;
+  --ygg-font-display: 'Saira Condensed', 'Arial Narrow', sans-serif;
+  --ygg-heading-font-weight: 700;
+  --ygg-heading-letter-spacing: 0.01em;
+
+  --ygg-border-radius-small: 4px;
+  --ygg-border-radius-medium: 8px;
+  --ygg-border-radius-large: 12px;
+  --ygg-border-radius-pill: 4px;
+  --ygg-input-border-radius-small: 4px;
+  --ygg-input-border-radius-medium: 8px;
+  --ygg-input-border-radius-large: 8px;
+  --ygg-button-border-radius: 8px;
+  --ygg-card-border-radius: 8px;
+
+  --ys-card-top: 4px solid var(--ys-rule);
+  --ygg-navbar-border: 4px solid var(--ys-rule);
+  --ygg-site-footer-border: 4px solid var(--ygg-text-accent);
+}
 
 /* White and navy: the default, also when no theme class is set. */
 :root,
@@ -18,6 +41,7 @@
   --ygg-panel-border-color: #b8c4d6;
   --ygg-card-border-color: #b8c4d6;
   --ygg-input-border-color: #b8c4d6;
+  --ys-rule: #5f7aa6;
   --ygg-color-primary-50: color-mix(in oklch, #13336b 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #13336b 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #13336b 32%, white);
@@ -52,6 +76,7 @@
   --ygg-panel-border-color: #3a5888;
   --ygg-card-border-color: #3a5888;
   --ygg-input-border-color: #3a5888;
+  --ys-rule: #7f9bc8;
   --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);
@@ -85,6 +110,7 @@
   --ygg-panel-border-color: #3a5888;
   --ygg-card-border-color: #3a5888;
   --ygg-input-border-color: #3a5888;
+  --ys-rule: #7f9bc8;
   --ygg-color-primary-50: color-mix(in oklch, #ffffff 8%, white);
   --ygg-color-primary-100: color-mix(in oklch, #ffffff 16%, white);
   --ygg-color-primary-200: color-mix(in oklch, #ffffff 32%, white);

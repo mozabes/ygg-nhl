@@ -52,9 +52,8 @@ First run: `cp .env.example .env`, `npm install`, `npm run backfill -- <season s
 - **Playoffs** (`/playoffs`): the shared bracket by division (`nhlEntrants` in `league.tsx`: the
   better division winner gets WC2, labels M1 … WC2), four best-of-seven rounds.
 - **Look:** navy and white: white cards, navy ink and accent, light by default; dark flips to navy with white
-  ink. Fonts (Barlow Condensed / Barlow / JetBrains Mono), rounded
-  cards, spacing and layout are the NFL's look, shared from ygg-sports (`ui/content.css`); `styles/theme.css`
-  is colours only.
+  ink. The rink: Saira, corners rounded like the boards, the blue line across every card. The card
+  layout is shared from ygg-sports (`ui/content.css`); `styles/theme.css` holds this league's fonts, corners, rules and colours.
   `styles/app.css` holds only hockey-specific bits (none today).
 - Logos: `apps/web/public/logos/<ABBR>.webp` + `-dark.webp`, 192px, from ESPN's NHL logo CDN.
 
